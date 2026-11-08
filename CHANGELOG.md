@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Use the latest stable Bun in CI and publishing; update the workspace baseline to `bun@1.4.4`, verified as the latest stable release on 2026-11-08. Historical compatibility tool versions remain unchanged.
+
+- Retire `@wha7ever/dsh-web-search-anysearch` and `@wha7ever/dsh-plugin-updates` from the active repository on 2026-11-08 because the maintainer uses alternatives. Remove their source directories, CI steps, root test entry, npm publishing choices, obsolete workspace toolchain settings, and their lockfile entries; the four other packages keep their versions.
+- Keep `@deepseek-ai/schemastery` at the existing `3.18.4` as a root dev dependency so the Gotify offline tests still resolve the Config schema it reads from the host; no package gains a new runtime dependency.
+- Keep the pre-retirement source and compatibility records linked from [the README](README.md#retired-packages). This is source-only cleanup: no DSH profile, replacement plugin, or npm registry entry is changed, and the older history below is retained.
+- Replace the local `link:` examples with tarball installation and align the theme install example with its existing `0.1.2` version.
+
 - Add `@wha7ever/dsh-r4-usage`: an r4 usage dashboard that contributes a collapsed rail to `shell.overlay` at the right edge of the window, outside every column and scroll container. The rail shows the state, the used share, and the remaining budget; clicking it opens a 300 px panel with the plan budget, every spend window, and the API key's own limit as progress bars, plus today's requests and tokens, the last seven days of charges (padded to seven buckets), and the per-model split.
 - Verify `@wha7ever/dsh-web-search-anysearch` against DSH `0.2.1-rc.5`, where the native tools are the separate `web_search` (a `queries[]` list) and `web_fetch`: the package typechecks against the 0.2.1 types and its compat smoke passes on the server (provider lifecycle, all five tools, credentials, native fetch reuse, multi-query path). Record `0.2.1-rc.5` in the compat matrix, fix the smoke's `applyWebSearchTool` argument order (`maxResults, maxQueries, timeoutMs, fetchEnabled`), and refresh the audit baseline: `vite` 8.3.3, `vitest` 4.1.12, and a root `zod` override to 4.6.6 make `bun audit` report no vulnerabilities.
 - The Host half reads `/v1/cli/key`, `/v1/cli/usage`, and `/v1/cli/meta` through the authenticated `/api` route and keeps one cached snapshot, so several sessions share one read instead of polling independently; the browser poll interval comes from the snapshot. A failed refresh keeps the last good numbers and reports the failure on the card.

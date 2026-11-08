@@ -4,20 +4,17 @@
   "private": true,
   "description": "A public monorepo for wha7ev9r's DeepSeek Harness plugins and themes",
   "type": "module",
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.4",
   "workspaces": ["packages/*"],
   "scripts": {
     "check": "bun scripts/check-workspace.mjs",
-    "test:updates": "bun packages/dsh-plugin-updates/test/semver.test.mjs && bun packages/dsh-plugin-updates/test/sources.test.mjs && bun packages/dsh-plugin-updates/test/host.test.mjs && bun packages/dsh-plugin-updates/test/client.test.mjs",
     "test:r4-usage": "bun packages/dsh-r4-usage/test/usage.test.mjs",
     "audit": "BUN_CONFIG_REGISTRY=https://registry.npmjs.org bun audit --audit-level=high"
   },
   "engines": {
-    "bun": ">=1.4.2",
-    "node": "^22.19.0 || >=24.0.0"
+    "bun": ">=1.4.4"
   },
-  "overrides": {
-    "source-map-js": "^1.2.2",
-    "zod": "^4.6.6"
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "3.18.4"
   }
 }
